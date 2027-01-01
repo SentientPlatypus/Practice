@@ -29,3 +29,28 @@ class Solution:
             
 
             
+class Solution:
+    def findTargetSumWays(self, nums: list[int], target: int) -> int:
+        N = len(nums)
+        memo = {} #memo on i and cursum
+
+        def M(i:int, cursum: int):
+            
+            if i == N:
+                if cursum == target:
+                    return 1
+                return 0
+            
+            if (i, cursum) in memo:
+                return memo[(i, cursum)]
+            
+            ifWeAdd = M(i + 1, cursum + nums[i])
+            ifWeSubtract = M(i + 1, cursum - nums[i])
+
+            res = ifWeAdd + ifWeSubtract
+
+            memo[(i, cursum)] = res
+            return res
+        
+        return M(0, 0)
+         
